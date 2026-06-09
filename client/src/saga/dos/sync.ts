@@ -51,7 +51,7 @@ function* defineAuditSaga() {
 }
 
 const selectContestsPollSaga = createPollSaga(
-    [dashboardRefresh, fetchContests],
+    [dashboardRefresh, fetchContests, fetchContestsIgnoreManifests],
     'DOS_SELECT_CONTESTS_POLL_START',
     'DOS_SELECT_CONTESTS_POLL_STOP',
     () => DOS_POLL_DELAY,

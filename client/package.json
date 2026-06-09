@@ -1,6 +1,5 @@
 {
     "name": "corla-client",
-
     "version": "2.4.25",
     "description": "Browser-based client to facilitate risk-limiting audits for the State of Colorado.",
     "main": "index.js",
@@ -9,7 +8,7 @@
         "dist": "./script/dist",
         "lint": "tslint 'src/**/*.{ts,tsx}'",
         "pack": "webpack",
-        "start": "webpack-dev-server",
+        "start": "webpack serve",
         "test": "karma start karma.config.js --single-run",
         "test.watch": "karma start karma.config.js --auto-watch",
         "patch": "npm version patch",
@@ -67,7 +66,7 @@
         "typescript": "2.7",
         "webpack": "^5.76.3",
         "webpack-cli": "^4.10.0",
-        "webpack-dev-server": "^5.2.1"
+        "webpack-dev-server": "^4.15.2"
     },
     "private": true
 }
