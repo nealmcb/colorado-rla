@@ -50,7 +50,7 @@ Download these from GitHub before starting:
 **SHA-256 hashes** (enter these when prompted during upload):
 
 - Manifest: `42d409d3394243046cf92e3ce569b7078cba0815d626602d15d0da3e5e844a94`
-- CVR export: `4e3844b0dabfcea64a499d65bc1cdc00d139cd5cdcaf502f20dd2beaa3d518d2`
+- CVR export: `22e4d52c28a5e62c6b903d013a480efc26cad1124ccfb5508ce784dfef5ed7cf`
 
 ---
 

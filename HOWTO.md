@@ -191,7 +191,7 @@ Upload the CVR export:
 - Click **Upload CVR Export**
 - Select `arapahoe-CVR_Export.csv`
 - Enter the SHA-256 hash:
-  `4e3844b0dabfcea64a499d65bc1cdc00d139cd5cdcaf502f20dd2beaa3d518d2`
+  `22e4d52c28a5e62c6b903d013a480efc26cad1124ccfb5508ce784dfef5ed7cf`
 - Submit
 
 Both uploads take a moment to process. Wait until both show as complete.
@@ -293,7 +293,7 @@ For each county, two POST requests are needed (shown here as curl):
 ```bash
 COUNTY=3   # county number, determines which countyadmin account to use
 CVR_FILE=arapahoe-CVR_Export.csv
-CVR_HASH=4e3844b0dabfcea64a499d65bc1cdc00d139cd5cdcaf502f20dd2beaa3d518d2
+CVR_HASH=22e4d52c28a5e62c6b903d013a480efc26cad1124ccfb5508ce784dfef5ed7cf
 MANIFEST_FILE=arapahoe-manifest.csv
 MANIFEST_HASH=42d409d3394243046cf92e3ce569b7078cba0815d626602d15d0da3e5e844a94
 COOKIES=/tmp/cookies-county-${COUNTY}.txt
