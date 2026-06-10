@@ -95,6 +95,12 @@ public class Administrator implements PersistentEntity, Serializable {
   private Instant my_last_logout_time;
 
   /**
+   * SHA-256 hex hash of the administrator's password. Null means no password set.
+   */
+  @Column(name = "password_hash")
+  private String my_password_hash;
+
+  /**
    * A clock that is only used for testing
     */
   @Transient
@@ -221,6 +227,13 @@ public class Administrator implements PersistentEntity, Serializable {
    */
   public Instant lastLogoutTime() {
     return my_last_logout_time;
+  }
+
+  /**
+   * @return the SHA-256 password hash, or null if not set.
+   */
+  public String passwordHash() {
+    return my_password_hash;
   }
   
   /**

@@ -11,6 +11,8 @@
 
 package us.freeandfair.corla.auth;
 
+import java.security.MessageDigest;
+import java.security.NoSuchAlgorithmException;
 import java.security.SecureRandom;
 import java.util.Random;
 
@@ -53,10 +55,11 @@ public final class DatabaseAuthentication extends AbstractAuthentication {
   @SuppressWarnings({"PMD.ConsecutiveLiteralAppends", "checkstyle:magicnumber"})
   public AuthenticationResult traditionalAuthenticate(final Request the_request,
                                                       final Response the_response,
-                                                      final String the_username, 
+                                                      final String the_username,
                                                       final String the_password) {
-    final Administrator admin = 
+    final Administrator admin =
         AdministratorQueries.byUsername(the_username);
+    final boolean authenticated = admin != null && checkPassword(the_password, admin.passwordHash());
     final Random random = new SecureRandom();
     final StringBuilder sb = new StringBuilder();
     for (int i = 0; i < 3; i++) {
@@ -66,7 +69,25 @@ public final class DatabaseAuthentication extends AbstractAuthentication {
       sb.append(random.nextInt(8) + 1);
       sb.append("] ");
     }
-    return new AuthenticationResult(admin != null, sb.toString().trim()); 
+    return new AuthenticationResult(authenticated, sb.toString().trim());
+  }
+
+  private boolean checkPassword(final String the_password, final String the_stored_hash) {
+    if (the_stored_hash == null || the_stored_hash.isEmpty()) {
+      return true; // no password set: allow any (backward-compat with unseeded accounts)
+    }
+    try {
+      final MessageDigest digest = MessageDigest.getInstance("SHA-256");
+      final byte[] hash = digest.digest(the_password.getBytes(java.nio.charset.StandardCharsets.UTF_8));
+      final StringBuilder hex = new StringBuilder();
+      for (byte b : hash) {
+        hex.append(String.format("%02x", b));
+      }
+      return hex.toString().equals(the_stored_hash);
+    } catch (final NoSuchAlgorithmException e) {
+      Main.LOGGER.error("SHA-256 not available", e);
+      return false;
+    }
   }
   
   /**

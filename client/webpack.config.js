@@ -37,9 +37,9 @@ module.exports = {
 
     plugins: [
         new webpack.DefinePlugin({
-            "process.env": {'DEBUG' : true},
+            "process.env": {'DEBUG' : false},
             global: {}
-          }),   
+          }),
 
         // Enable HMR, needed by `react-hot-loader`.
         new webpack.HotModuleReplacementPlugin(),
@@ -72,15 +72,21 @@ module.exports = {
     devServer: {
         static: {
             directory:  path.join(__dirname, '/'),
-        }, 
-        host: 'localhost',
+        },
+        host: '0.0.0.0',
         port: 3000,
-        open: true,
+        open: false,
+        allowedHosts: 'all',
         // Serve `index.html` on 404.
         historyApiFallback: true,
-
         // Support HMR on the dev server.
         hot: true,
+        // Proxy API calls to the Java backend
+        proxy: [{
+            context: ['/api'],
+            target: 'http://localhost:8888',
+            pathRewrite: { '^/api': '' },
+        }],
     },
 
     // Enable source maps.
